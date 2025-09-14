@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Teacher Dashboard</h1>
+{% if courses %}
+  <ul>
+  {% for course in courses %}
+    <li>
+      <strong>{{ course.name }}</strong>
+      - <a class="btn" href="{% url 'mark_attendance' course.id %}">Mark Attendance</a>
+    </li>
+  {% endfor %}
+  </ul>
+{% else %}
+  <p>No courses assigned.</p>
+{% endif %}
+{% endblock %}
